@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Sprzedawcy - Vorexan Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="admin">
+  <h1>Panel Sprzedawcy</h1>
+  <div id="loginSection">
+    <input type="password" id="adminPass" placeholder="Wpisz hasło">
+    <button onclick="login()">Zaloguj</button>
+  </div>
+
+  <div id="panelSection" class="hidden">
+    <h2>Zamówienia</h2>
+    <button onclick="clearOrders()">Wyczyść wszystkie</button>
+    <ul id="orders"></ul>
+
+    <h2>Chat z klientami</h2>
+    <div id="chatMessages" class="chat-messages"></div>
+    <input id="chatInput" placeholder="Napisz wiadomość">
+    <button onclick="sendMessage()">Wyślij</button>
+    <button onclick="logout()">Wyloguj</button>
+  </div>
+</section>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let chat = JSON.parse(localStorage.getItem("chat")) || [];
+
+const ordersEl = document.getElementById("orders");
+const chatMessages = document.getElementById("chatMessages");
+const panelSection = document.getElementById("panelSection");
+const loginSection = document.getElementById("loginSection");
+
+function login() {
+  const pass = document.getElementById("adminPass").value;
+  if (pass === "twojehaslo123") {
+    loginSection.classList.add("hidden");
+    panelSection.classList.remove("hidden");
+    renderOrders();
+    renderChat();
+  } else {
+    alert("Złe hasło");
+  }
+}
+
+function logout() {
+  panelSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+}
+
+function renderOrders() {
+  ordersEl.innerHTML = "";
+  orders.forEach(o => {
+    ordersEl.innerHTML += `<li>${o.date} | ${o.email} | ${o.items.map(i => i.name).join(", ")}</li>`;
+  });
+}
+
+function clearOrders() {
+  if (confirm("Na pewno chcesz wyczyścić wszystkie zamówienia?")) {
+    localStorage.removeItem("orders");
+    orders = [];
+    renderOrders();
+  }
+}
+
+/* Chat */
+function renderChat() {
+  chatMessages.innerHTML = "";
+  chat.forEach(m => {
+    chatMessages.innerHTML += `<div><b>${m.from}:</b> ${m.text}</div>`;
+  });
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  if (!input.value) return;
+  chat.push({from:"Sprzedawca", text: input.value});
+  localStorage.setItem("chat", JSON.stringify(chat));
+  input.value="";
+  renderChat();
+}
+</script>
+
+</body>
+</html>

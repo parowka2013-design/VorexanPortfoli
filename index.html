@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Vorexan Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Vorexan<span>Studio</span></div>
+  <nav>
+    <a href="#oferta">Oferta</a>
+    <a href="#cennik">Cennik</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <button id="cartBtn">🛒 Koszyk</button>
+  <button id="chatBtn">💬 Chat</button>
+</header>
+
+<section class="hero">
+  <h1>Tworzę gry, pluginy i montaż</h1>
+  <p>Game Dev • Programista • Minecraft Pluginy • Montażysta</p>
+</section>
+
+<section id="oferta">
+  <h2>Oferta</h2>
+  <div class="cards">
+    <div class="card neon-card">
+      <h3>🎮 Gry 2D</h3>
+      <p>Gotowa gra + publikacja w Google Play</p>
+      <button onclick="addToCart('Gra 2D',150)">Dodaj do koszyka</button>
+    </div>
+    <div class="card neon-card">
+      <h3>🧩 Pluginy MC</h3>
+      <p>Pluginy i skrypty do Minecraft</p>
+      <button onclick="addToCart('Plugin MC',50)">Dodaj do koszyka</button>
+    </div>
+    <div class="card neon-card">
+      <h3>🎬 Montaż 30s</h3>
+      <p>Montaż filmów, shortów i TikTok</p>
+      <button onclick="addToCart('Montaż 30s',0.30)">Dodaj do koszyka</button>
+    </div>
+  </div>
+</section>
+
+<section id="cennik">
+  <h2>Cennik</h2>
+  <ul>
+    <li>🎬 Montaż 30s – 0,30 zł</li>
+    <li>🧩 Skrypt MC – 30–100 zł</li>
+    <li>🎮 Gra 2D – 150 zł (Google Play)</li>
+  </ul>
+</section>
+
+<section id="portfolio">
+  <h2>Co robię</h2>
+  <p>
+    ✔ Pluginy i skrypty Minecraft<br>
+    ✔ Gry 2D (Godot / Unity)<br>
+    ✔ Montaż wideo<br>
+    ✔ Programowanie frontend / JS
+  </p>
+</section>
+
+<section id="kontakt">
+  <h2>Kontakt</h2>
+  <p>📧 parowka2013@gmail.com</p>
+</section>
+
+<!-- KOSZYK -->
+<div id="cart" class="overlay hidden">
+  <div class="panel">
+    <h2>Koszyk</h2>
+    <ul id="cartItems"></ul>
+    <p id="total"></p>
+    <input id="email" placeholder="Twój email">
+    <textarea id="info" placeholder="Opis zamówienia"></textarea>
+    <button onclick="checkout()">Zamów</button>
+    <button onclick="closeCart()">Zamknij</button>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="overlay hidden">
+  <div class="panel chat-panel">
+    <h2>Chat z sprzedawcą</h2>
+    <div id="chatMessages" class="chat-messages"></div>
+    <input id="chatInput" placeholder="Napisz wiadomość">
+    <button onclick="sendMessage()">Wyślij</button>
+    <button onclick="closeChat()">Zamknij</button>
+  </div>
+</div>
+
+<!-- PANEL ADMIN -->
+<section class="admin">
+  <h2>Panel Admin (lokalny)</h2>
+  <button onclick="clearOrders()">Wyczyść zamówienia</button>
+  <ul id="orders"></ul>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
